@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS Core | Mad Scientist Terminal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for sleek tech aesthetic -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Outfit:wght@300;400;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Three.js for 3D generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Markdown & Syntax Highlighting -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div class="overlay">
+        <header class="glass-panel">
+            <div class="status-indicator"></div>
+            <h1>NEXUS <span class="neon-text">SYSTEM.CORE_V2</span></h1>
+            <div class="metrics">
+                <div>Q-BITS: <span id="qbit-counter">0</span> / 4096</div>
+                <div>POWER: <span class="power-level">120% (OVERDRIVE)</span></div>
+            </div>
+        </header>
+
+        <main>
+            <div class="terminal-container glass-panel">
+                <div class="terminal-header">
+                    <span>> term_nexus.exe</span>
+                    <div class="controls">
+                        <span class="control red"></span>
+                        <span class="control yellow"></span>
+                        <span class="control green"></span>
+                    </div>
+                </div>
+                <div class="terminal-body" id="terminal-body">
+                    <!-- Terminal texts will be injected here via JS -->
+                </div>
+                <div class="terminal-input">
+                    <span class="prompt">root@nexus:~#</span>
+                    <input type="text" id="cmd-input" autocomplete="off" autofocus placeholder="GIVE ME A COMMAND...">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="nexus_core.js"></script>
+    <script src="terminal.js"></script>
+</body>
+
+</html>

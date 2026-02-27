@@ -1,0 +1,469 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Outfit:wght@300;400;700;900&display=swap');
+
+:root {
+    --bg-dark: #0a0a0f;
+    --neon-blue: #00f0ff;
+    --neon-purple: #8a2be2;
+    --neon-red: #ff3366;
+    --neon-green: #39ff14;
+    --terminal-black: rgba(10, 15, 20, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(20, 20, 30, 0.4);
+
+    --font-ui: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: var(--font-ui);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Behind UI */
+}
+
+.overlay {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 2rem;
+    pointer-events: none;
+    /* Let clicks pass to 3D if needed */
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    pointer-events: auto;
+    /* Re-enable for UI elements */
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    margin-bottom: 2rem;
+    animation: slideDown 0.8s ease-out;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    background-color: var(--neon-green);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--neon-green);
+    animation: blink 2s infinite;
+}
+
+h1 {
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 1.8rem;
+    margin: 0 2rem;
+}
+
+.neon-text {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.metrics {
+    display: flex;
+    gap: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #a0a0b0;
+}
+
+.power-level {
+    color: var(--neon-red);
+    font-weight: bold;
+    animation: glitchRed 3s infinite;
+}
+
+/* Main Layout */
+main {
+    display: flex;
+    gap: 2rem;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Terminal */
+.terminal-container {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    background: var(--terminal-black);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    animation: fadeIn 1s 0.5s both;
+    min-width: 0;
+    /* Important for flex-child text wrapping properly */
+}
+
+.terminal-header {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+    color: #888;
+}
+
+.terminal-header .controls span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-left: 6px;
+}
+
+.red {
+    background: #ff5f56;
+}
+
+.yellow {
+    background: #ffbd2e;
+}
+
+.green {
+    background: #27c93f;
+}
+
+.terminal-body {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    color: var(--neon-green);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    white-space: pre-wrap;
+    /* Preserve spaces/newlines but allow wrapping */
+    word-break: break-word;
+    /* Prevent long words from breaking the layout */
+}
+
+.terminal-body .agent-msg {
+    color: var(--neon-blue);
+    padding-left: 10px;
+    border-left: 2px solid var(--neon-blue);
+    margin: 5px 0;
+    max-width: 100%;
+}
+
+.terminal-body .user-msg {
+    color: #fff;
+    opacity: 0.8;
+}
+
+.terminal-body .system-msg {
+    color: var(--neon-purple);
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+.terminal-input {
+    display: flex;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    border-top: 1px solid rgba(0, 240, 255, 0.1);
+    font-family: var(--font-mono);
+}
+
+.terminal-input .prompt {
+    color: var(--neon-blue);
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+#cmd-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    outline: none;
+}
+
+#cmd-input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* Side Panel */
+.side-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: slideLeft 1s 0.7s both;
+}
+
+.module {
+    padding: 1.5rem;
+}
+
+.module h3 {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #888;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.module h3::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    background: var(--neon-blue);
+    border-radius: 1px;
+}
+
+/* Animations & Components */
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+    box-shadow: 0 0 10px var(--neon-blue);
+    transition: width 0.2s;
+}
+
+#sync-text {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #aaa;
+    text-align: right;
+}
+
+/* Buttons */
+.cyber-button {
+    background: transparent;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 12px 20px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+}
+
+.cyber-button:hover {
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.cyber-button.secondary {
+    border-color: var(--neon-purple);
+    color: var(--neon-purple);
+}
+
+.cyber-button.secondary:hover {
+    background: rgba(138, 43, 226, 0.1);
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.2);
+    text-shadow: 0 0 5px var(--neon-purple);
+}
+
+.cyber-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.cyber-button:hover::before {
+    left: 150%;
+}
+
+/* Keyframes */
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes glitchRed {
+
+    0%,
+    100% {
+        text-shadow: none;
+        opacity: 1;
+    }
+
+    92% {
+        text-shadow: 2px 0 var(--neon-blue), -2px 0 var(--neon-green);
+        opacity: 0.8;
+    }
+
+    94% {
+        text-shadow: -2px 0 var(--neon-blue), 2px 0 var(--neon-green);
+        transform: translate(1px, -1px);
+    }
+
+    96% {
+        text-shadow: 2px 0 var(--neon-red);
+        transform: translate(-1px, 1px);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        transform: translateX(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--neon-blue);
+    border-radius: 3px;
+}
+
+/* Custom formatting for Markdown and Code Blocks */
+.terminal-body .agent-msg pre {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2.5rem 1rem 1rem;
+    /* Extra top padding for copy button */
+    border-radius: 6px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    overflow-x: auto;
+    margin: 10px 0;
+    position: relative;
+    white-space: pre;
+    /* Override pre-wrap for horizontal scroll */
+    word-break: normal;
+}
+
+.terminal-body .agent-msg pre code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: transparent;
+    padding: 0;
+}
+
+/* Inline code highlight */
+.terminal-body .agent-msg :not(pre)>code {
+    background: rgba(0, 240, 255, 0.1);
+    padding: 2px 4px;
+    border-radius: 3px;
+    color: var(--neon-blue);
+    font-size: 0.9em;
+}
+
+.terminal-body .agent-msg p {
+    margin-bottom: 10px;
+}
+
+/* Copy Button Styling */
+.copy-btn {
+    position: absolute !important;
+    top: 5px;
+    right: 5px;
+    width: auto !important;
+    padding: 4px 10px !important;
+    font-size: 0.65rem !important;
+    margin-bottom: 0 !important;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.6) !important;
+    border: 1px solid rgba(0, 240, 255, 0.4) !important;
+}

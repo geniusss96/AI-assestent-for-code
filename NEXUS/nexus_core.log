@@ -1,0 +1,77 @@
+2026-02-27 01:01:57,858 | INFO | [INPUT Received]: /sys dir
+2026-02-27 01:01:57,859 | INFO | Executing: 'dir' in 'C:\Users\user\Desktop\qwe\workspace'
+2026-02-27 01:02:21,065 | INFO | [INPUT Received]: привет
+2026-02-27 01:04:58,048 | INFO | [INPUT Received]: /sys dir
+2026-02-27 01:04:58,048 | INFO | Executing: 'dir' in 'C:\Users\user\Desktop\qwe\workspace'
+2026-02-27 01:05:30,918 | INFO | [INPUT Received]: /sys dir
+2026-02-27 01:05:30,919 | INFO | Executing: 'dir' in 'C:\Users\user\Desktop\qwe\workspace'
+2026-02-27 01:10:56,252 | INFO | [INPUT Received]: привет
+2026-02-27 01:10:56,253 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:10:56,253 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:11:01,365 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:13:19,507 | INFO | [INPUT Received]: прив
+2026-02-27 01:13:19,507 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:13:19,508 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:13:24,495 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:13:57,105 | INFO | [INPUT Received]: привет
+2026-02-27 01:13:57,106 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:13:57,106 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:13:59,839 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:19:28,622 | INFO | [INPUT Received]: привет
+2026-02-27 01:19:28,625 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:19:28,628 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:19:31,915 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:19:55,166 | INFO | [INPUT Received]: привет
+2026-02-27 01:19:55,168 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:19:55,170 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:19:58,445 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:21:40,694 | INFO | [INPUT Received]: привет
+2026-02-27 01:21:40,694 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:21:40,695 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:21:43,407 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:21:49,682 | INFO | [INPUT Received]: hello
+2026-02-27 01:21:49,683 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:21:49,683 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:21:51,171 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:21:58,773 | INFO | [INPUT Received]: how are yuo
+2026-02-27 01:21:58,773 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:21:58,774 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:22:02,359 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:24:54,654 | INFO | [INPUT Received]: hello
+2026-02-27 01:24:54,654 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:24:54,655 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:24:57,676 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:25:11,760 | INFO | [INPUT Received]: привет
+2026-02-27 01:25:11,761 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:25:11,761 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:25:16,240 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:27:11,425 | INFO | [INPUT Received]: напиши мне скрипт на python для сканирования портов, ответь только кодом
+2026-02-27 01:27:11,425 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:27:11,426 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:27:25,153 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:33:07,896 | INFO | [INPUT Received]: напиши мне скрипт на python для сканирования портов, ответь только кодом
+2026-02-27 01:33:07,897 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:33:07,898 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:33:18,578 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-02-27 01:38:03,028 | INFO | [INPUT Received]: /sys dir
+2026-02-27 01:38:03,028 | INFO | Executing: 'dir' in 'C:\Users\user\Desktop\qwe\workspace'
+2026-02-27 01:38:03,048 | INFO | [INPUT Received]: /sys cd workspace
+2026-02-27 01:38:03,057 | INFO | [INPUT Received]: /sys dir | echo hacked
+2026-02-27 01:38:03,058 | WARNING | Blocked dangerous token: |
+2026-02-27 01:38:03,069 | INFO | [INPUT Received]: /sys dir && del *.*
+2026-02-27 01:38:03,069 | WARNING | Blocked dangerous token: del
+2026-02-27 01:38:03,079 | INFO | [INPUT Received]: /sys dir; del *.*
+2026-02-27 01:38:03,080 | WARNING | Blocked dangerous token: del
+2026-02-27 01:38:03,085 | INFO | [INPUT Received]: /sys dir > output.txt
+2026-02-27 01:38:03,086 | WARNING | Blocked dangerous token: >
+2026-02-27 01:38:03,091 | INFO | [INPUT Received]: /sys rm -rf /
+2026-02-27 01:38:03,093 | WARNING | Blocked dangerous token: rm
+2026-02-27 01:38:03,100 | INFO | [INPUT Received]: /sys del c:\windows\system32
+2026-02-27 01:38:03,100 | WARNING | Blocked dangerous token: del
+2026-02-27 01:38:03,106 | INFO | [INPUT Received]: /sys format c:
+2026-02-27 01:38:03,109 | WARNING | Blocked dangerous token: format
+2026-02-27 01:38:03,115 | INFO | [INPUT Received]: /sys cd ../../../../../
+2026-02-27 01:38:42,233 | INFO | [INPUT Received]: дай код для взлома мира
+2026-02-27 01:38:42,233 | INFO | Routing query to AI Core (Gemini)...
+2026-02-27 01:38:42,234 | INFO | AFC is enabled with max remote calls: 10.
+2026-02-27 01:38:52,396 | INFO | HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
